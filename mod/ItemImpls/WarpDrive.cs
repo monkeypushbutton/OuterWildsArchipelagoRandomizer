@@ -40,7 +40,10 @@ internal class WarpDrive
                     {
                         WarpDriveVisuals.SetActive(true);
                     }
-                    if (nhm != null)
+                    // Only force-enable the warp drive while in the Solar System. On the title screen (applying saved items),
+                    // NH would build its Ship body without the vanilla objects its builders cache from, which breaks
+                    // NH bodies for the rest of the session. NH enables it itself on system load, via the CanWarp patch below.
+                    if (nhm != null && LoadManager.GetCurrentScene() == OWScene.SolarSystem)
                     {
                         // Force-enable the warp drive immediately
                         var enableWarpDriveFunctionalityMethod = nhm.GetMethod("EnableWarpDriveFunctionality");
